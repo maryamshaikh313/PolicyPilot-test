@@ -11,46 +11,160 @@ from agents import (PolicyAgent, WorkerAgent, llm_available,  # noqa: E402
                     overall_status, sample_draft, find_contradictions)
 
 st.set_page_config(page_title="PolicyPilot", page_icon="🛡️", layout="wide")
-# ==============================
-# CUSTOM CSS STYLING
-# ==============================
+# ==================================================
+# POLICYPILOT - PREMIUM ENTERPRISE UI THEME
+# ==================================================
 
 st.markdown("""
 <style>
+
+/* 1. COLOR PALETTE */
+:root {
+    --navy: #101D35;
+    --teal: #0F766E;
+    --teal-hover: #115E59;
+    --background: #F4F7FB;
+    --white: #FFFFFF;
+    --text: #172B4D;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --green: #15803D;
+    --red: #DC2626;
+    --amber: #D97706;
+}
+
+/* 2. MAIN APPLICATION */
 .stApp {
-    background-color: #F5F7FB;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: sans-serif;
 }
 
-h1, h2, h3 {
-    color: #172554;
+.block-container {
+    max-width: 1200px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
 }
 
+/* 3. HEADINGS */
+h1 {
+    color: var(--navy) !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+}
+
+/* 4. SIDEBAR */
+section[data-testid="stSidebar"] {
+    background-color: var(--navy);
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #F1F5F9;
+}
+
+/* 5. PRIMARY BUTTONS */
 .stButton > button {
-    background-color: #2563EB;
-    color: white;
-    border-radius: 8px;
-    border: none;
+    background-color: var(--teal);
+    color: white !important;
+    border: 1px solid var(--teal);
+    border-radius: 9px;
+    padding: 0.55rem 1.2rem;
     font-weight: 600;
+    transition: all 0.2s ease;
 }
 
 .stButton > button:hover {
-    background-color: #1D4ED8;
-    color: white;
+    background-color: var(--teal-hover);
+    border-color: var(--teal-hover);
+    color: white !important;
 }
 
-section[data-testid="stSidebar"] {
-    background-color: #EAF0FA;
+/* 6. INPUT FIELDS */
+.stTextInput input,
+.stTextArea textarea {
+    background-color: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
 }
 
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 1px var(--teal);
+}
+
+/* 7. METRIC CARDS */
 div[data-testid="stMetric"] {
-    background-color: white;
-    padding: 15px;
+    background-color: var(--white);
+    padding: 18px;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 8px rgba(16, 29, 53, 0.04);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--muted);
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* 8. TABS */
+.stTabs [data-baseweb="tab"] {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--teal) !important;
+}
+
+/* 9. ALERTS */
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* 10. EXPANDERS */
+div[data-testid="stExpander"] {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* 11. DIVIDERS */
+hr {
+    border-color: var(--border);
+}
+
+/* 12. LINKS */
+a {
+    color: var(--teal);
+}
+
+/* 13. HEADER */
+header[data-testid="stHeader"] {
+    background-color: transparent;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
+# ==================================================
+# END OF PREMIUM UI THEME
+# ==================================================
 
 NA = "Not Applicable"
 ICON = {"Pass": "✅", "Violation": "❌", "Needs Review": "⚠️", NA: "➖"}

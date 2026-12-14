@@ -75,7 +75,7 @@ section[data-testid="stSidebar"] h3 {
 /* 5. PRIMARY BUTTONS */
 .stButton > button {
     background-color: var(--teal);
-    color: navy !important;
+    color: amber !important;
     border: 1px solid var(--teal);
     border-radius: 9px;
     padding: 0.55rem 1.2rem;

@@ -305,6 +305,37 @@ hr {
     }
 }
 
+/* =====================================
+   FINAL FIX: DARK NAVY ALERT TEXT
+===================================== */
+
+.stApp div[data-testid="stAlert"] {
+    background-color: #101D35 !important;
+    border: 1px solid #263B59 !important;
+    border-radius: 12px !important;
+}
+
+/* Make ALL alert text visible */
+.stApp div[data-testid="stAlert"] p,
+.stApp div[data-testid="stAlert"] span,
+.stApp div[data-testid="stAlert"] 
+[data-testid="stMarkdownContainer"],
+.stApp div[data-testid="stAlert"] 
+[data-testid="stMarkdownContainer"] p {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Alert icon */
+.stApp div[data-testid="stAlert"] svg {
+    color: #7DD3FC !important;
+}
+
+/* Alert links */
+.stApp div[data-testid="stAlert"] a {
+    color: #7DD3FC !important;
+}
+
 /* =================================
    END OF POLICYPILOT UI THEME
 ================================= */

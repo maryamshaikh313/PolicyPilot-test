@@ -11,18 +11,24 @@ from agents import (PolicyAgent, WorkerAgent, llm_available,  # noqa: E402
                     overall_status, sample_draft, find_contradictions)
 
 st.set_page_config(page_title="PolicyPilot", page_icon="🛡️", layout="wide")
-# ==================================================
-# POLICYPILOT - PREMIUM ENTERPRISE UI THEME
-# ==================================================
+# =====================================================
+# POLICYPILOT - PREMIUM ENTERPRISE UI
+# Theme: Deep Navy + Professional Teal + Cool White
+# =====================================================
 
 st.markdown("""
 <style>
 
-/* 1. COLOR PALETTE */
+/* =================================
+   1. COLOR PALETTE
+================================= */
+
 :root {
     --navy: #101D35;
+    --navy-light: #172B4D;
     --teal: #0F766E;
-    --teal-hover: #115E59;
+    --teal-dark: #115E59;
+    --teal-muted: #6B9691;
     --background: #F4F7FB;
     --white: #FFFFFF;
     --text: #172B4D;
@@ -33,10 +39,13 @@ st.markdown("""
     --amber: #D97706;
 }
 
-/* 2. MAIN APPLICATION */
+/* =================================
+   2. MAIN APPLICATION
+================================= */
+
 .stApp {
-    background-color: var(--background);
-    color: var(--text);
+    background-color: #F4F7FB !important;
+    color: #172B4D !important;
     font-family: sans-serif;
 }
 
@@ -46,21 +55,38 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* 3. HEADINGS */
+/* =================================
+   3. HEADER AND HEADINGS
+================================= */
+
+header[data-testid="stHeader"] {
+    background-color: transparent;
+}
+
 h1 {
-    color: var(--navy) !important;
+    color: #101D35 !important;
     font-weight: 800 !important;
     letter-spacing: -1px;
 }
 
 h2, h3 {
-    color: var(--navy) !important;
+    color: #101D35 !important;
     font-weight: 700 !important;
 }
 
-/* 4. SIDEBAR */
+.stApp p,
+.stApp .stMarkdown,
+.stApp label,
+.stApp [data-testid="stWidgetLabel"] {
+    color: #172B4D !important;
+}
+
+/* =================================
+   4. SIDEBAR
+================================= */
+
 section[data-testid="stSidebar"] {
-    background-color: var(--navy);
+    background-color: #101D35 !important;
 }
 
 section[data-testid="stSidebar"] p,
@@ -69,102 +95,211 @@ section[data-testid="stSidebar"] span,
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
 section[data-testid="stSidebar"] h3 {
-    color: #F1F5F9;
+    color: #F1F5F9 !important;
 }
 
-/* 5. PRIMARY BUTTONS */
-.stButton > button {
-    background-color: var(--teal);
-    color: amber !important;
-    border: 1px solid var(--teal);
-    border-radius: 9px;
-    padding: 0.55rem 1.2rem;
-    font-weight: 600;
+/* =================================
+   5. ALL BUTTONS
+================================= */
+
+/* Normal and primary buttons */
+
+.stApp div[data-testid="stButton"] > button,
+.stApp div[data-testid="stFormSubmitButton"] > button {
+    background-color: #0F766E !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #0F766E !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    min-height: 44px !important;
+    padding: 10px 20px !important;
+    opacity: 1 !important;
+    box-shadow: 0 2px 5px rgba(15,118,110,0.12);
     transition: all 0.2s ease;
 }
 
-.stButton > button:hover {
-    background-color: var(--teal-hover);
-    border-color: var(--teal-hover);
-    color: white !important;
+/* Button hover */
+
+.stApp div[data-testid="stButton"] > button:not(:disabled):hover,
+.stApp div[data-testid="stFormSubmitButton"] > button:not(:disabled):hover {
+    background-color: #115E59 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #115E59 !important;
+    box-shadow: 0 4px 10px rgba(15,118,110,0.2);
 }
 
-/* 6. INPUT FIELDS */
-.stTextInput input,
-.stTextArea textarea {
-    background-color: var(--white);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 9px;
+/* Disabled buttons */
+
+.stApp div[data-testid="stButton"] > button:disabled,
+.stApp div[data-testid="stFormSubmitButton"] > button:disabled {
+    background-color: #6B9691 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #6B9691 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
 }
 
-.stTextInput input:focus,
-.stTextArea textarea:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 1px var(--teal);
+/* Button icons and inner text */
+
+.stApp div[data-testid="stButton"] button *,
+.stApp div[data-testid="stFormSubmitButton"] button * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* 7. METRIC CARDS */
+/* =================================
+   6. INPUT FIELDS
+================================= */
+
+.stApp input,
+.stApp textarea {
+    background-color: #FFFFFF !important;
+    color: #172B4D !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 9px !important;
+}
+
+.stApp input:focus,
+.stApp textarea:focus {
+    border-color: #0F766E !important;
+    box-shadow: 0 0 0 1px #0F766E !important;
+}
+
+/* Input placeholders */
+
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+    color: #64748B !important;
+    opacity: 1 !important;
+}
+
+/* =================================
+   7. METRIC CARDS
+================================= */
+
 div[data-testid="stMetric"] {
-    background-color: var(--white);
+    background-color: #FFFFFF !important;
     padding: 18px;
-    border: 1px solid var(--border);
+    border: 1px solid #E2E8F0;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(16, 29, 53, 0.04);
+    box-shadow: 0 2px 8px rgba(16,29,53,0.04);
 }
 
 div[data-testid="stMetricLabel"] {
-    color: var(--muted);
+    color: #64748B !important;
 }
 
 div[data-testid="stMetricValue"] {
-    color: var(--navy);
-    font-weight: 700;
+    color: #101D35 !important;
+    font-weight: 700 !important;
 }
 
-/* 8. TABS */
+/* =================================
+   8. TABS
+================================= */
+
 .stTabs [data-baseweb="tab"] {
-    color: var(--muted);
+    color: #64748B !important;
     font-weight: 600;
 }
 
 .stTabs [aria-selected="true"] {
-    color: var(--teal) !important;
+    color: #0F766E !important;
 }
 
-/* 9. ALERTS */
+/* =================================
+   9. ALERTS AND NOTIFICATIONS
+================================= */
+
 div[data-testid="stAlert"] {
-    border-radius: 10px;
+    border-radius: 10px !important;
 }
 
-/* 10. EXPANDERS */
+/* =================================
+   10. EXPANDERS
+================================= */
+
 div[data-testid="stExpander"] {
-    background-color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
 }
 
-/* 11. DIVIDERS */
+/* =================================
+   11. SELECT BOXES
+================================= */
+
+.stApp div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    border-radius: 9px !important;
+}
+
+/* =================================
+   12. CHECKBOXES AND TOGGLES
+================================= */
+
+.stApp [data-testid="stCheckbox"] label,
+.stApp [data-testid="stToggle"] label {
+    color: #172B4D !important;
+}
+
+/* =================================
+   13. DIVIDERS
+================================= */
+
 hr {
-    border-color: var(--border);
+    border-color: #E2E8F0 !important;
 }
 
-/* 12. LINKS */
-a {
-    color: var(--teal);
+/* =================================
+   14. LINKS
+================================= */
+
+.stApp a {
+    color: #0F766E !important;
 }
 
-/* 13. HEADER */
-header[data-testid="stHeader"] {
-    background-color: transparent;
+/* =================================
+   15. MOBILE RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+
+    .stApp div[data-testid="stButton"] > button {
+        width: 100%;
+    }
 }
+
+/* =================================
+   END OF POLICYPILOT UI THEME
+================================= */
 
 </style>
 """, unsafe_allow_html=True)
 
-# ==================================================
-# END OF PREMIUM UI THEME
-# ==================================================
+# =====================================================
+# END OF CUSTOM UI STYLING
+# =====================================================
 
 NA = "Not Applicable"
 ICON = {"Pass": "✅", "Violation": "❌", "Needs Review": "⚠️", NA: "➖"}

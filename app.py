@@ -336,6 +336,37 @@ hr {
     color: #7DD3FC !important;
 }
 
+/* =====================================
+   LIGHT MODE - ALERT STYLING
+===================================== */
+
+.stApp div[data-testid="stAlert"] {
+    background-color: #EAF4F8 !important;
+    border: 1px solid #C9DFE8 !important;
+    border-radius: 12px !important;
+}
+
+/* Alert text */
+.stApp div[data-testid="stAlert"] p,
+.stApp div[data-testid="stAlert"] span,
+.stApp div[data-testid="stAlert"]
+[data-testid="stMarkdownContainer"],
+.stApp div[data-testid="stAlert"]
+[data-testid="stMarkdownContainer"] p {
+    color: #172B4D !important;
+    -webkit-text-fill-color: #172B4D !important;
+}
+
+/* Alert icons */
+.stApp div[data-testid="stAlert"] svg {
+    color: #0F766E !important;
+}
+
+/* Alert links */
+.stApp div[data-testid="stAlert"] a {
+    color: #0F766E !important;
+}
+
 /* =================================
    END OF POLICYPILOT UI THEME
 ================================= */

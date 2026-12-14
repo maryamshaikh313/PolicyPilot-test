@@ -11,6 +11,46 @@ from agents import (PolicyAgent, WorkerAgent, llm_available,  # noqa: E402
                     overall_status, sample_draft, find_contradictions)
 
 st.set_page_config(page_title="PolicyPilot", page_icon="🛡️", layout="wide")
+# ==============================
+# CUSTOM CSS STYLING
+# ==============================
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #F5F7FB;
+}
+
+h1, h2, h3 {
+    color: #172554;
+}
+
+.stButton > button {
+    background-color: #2563EB;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #1D4ED8;
+    color: white;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #EAF0FA;
+}
+
+div[data-testid="stMetric"] {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 NA = "Not Applicable"
 ICON = {"Pass": "✅", "Violation": "❌", "Needs Review": "⚠️", NA: "➖"}

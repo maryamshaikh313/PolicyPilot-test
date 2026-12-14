@@ -213,11 +213,26 @@ div[data-testid="stMetricValue"] {
 }
 
 /* =================================
-   9. ALERTS AND NOTIFICATIONS
+   9. ALERTS - LIGHT MODE FIX
 ================================= */
 
 div[data-testid="stAlert"] {
-    border-radius: 10px !important;
+    background-color: #EAF4F8 !important;
+    border: 1px solid #C9DFE8 !important;
+    border-radius: 12px !important;
+}
+
+/* Alert text */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] div {
+    color: #172B4D !important;
+}
+
+/* Alert icon */
+div[data-testid="stAlert"] svg {
+    color: #0F766E !important;
+    fill: #0F766E !important;
 }
 
 /* =================================

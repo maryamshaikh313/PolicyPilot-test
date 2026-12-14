@@ -218,7 +218,7 @@ div[data-testid="stMetricValue"] {
 
 div[data-testid="stAlert"] {
     background-color: #101D35 !important;
-    border: 1px solid #C9DFE8 !important;
+    border: 1px solid #263B59 !important;
     border-radius: 12px !important;
 }
 
